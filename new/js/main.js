@@ -39,4 +39,11 @@
     var href = (a.getAttribute("href") || "").split("/").pop();
     if (href === path) a.setAttribute("aria-current", "page");
   });
+  if (!document.querySelector('.site-nav a[aria-current="page"]')) {
+    var section = document.body.getAttribute("data-section");
+    if (section) {
+      var sectionLink = document.querySelector('.site-nav a[href^="' + section + '"]');
+      if (sectionLink) sectionLink.setAttribute("aria-current", "page");
+    }
+  }
 })();

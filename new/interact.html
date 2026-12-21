@@ -19,6 +19,8 @@
     <a href="data.html">现象与数据</a>
     <a href="stories.html">案例故事</a>
     <a href="interact.html">互动体验</a>
+    <a href="watch.html">影像</a>
+    <a href="sources.html">来源与方法</a>
     <a href="about.html">关于</a>
     <a class="nav-cta" href="https://reply-gqm50b2ret.brewpage.app/" target="_blank" rel="noopener">填问卷 ↗</a>
   </nav>
@@ -28,18 +30,188 @@
     <div class="container">
       <div class="section-label">03 / PLAY</div>
       <h1>互动体验</h1>
-      <p class="page-lead">三个真实场景，三次选择。这一页会把原来的互动重新做成网站自己的 UI，而不是直接套用旧页面。</p>
+      <p class="page-lead">三个真实场景，三次选择。先选一个场景，再选你会怎么做；最后看现实里发生了什么。</p>
+      <div class="page-meta">人物来自中国青年报 2026-01-10，部分为化名 · 这不是心理测试，也没有标准答案</div>
     </div>
   </section>
-  <section class="page-body">
+  <section class="page-body data-body">
     <div class="container">
-      <div class="stub-box">
-        <h2>这一页正在制作</h2>
-        <p>互动页正在重做：公益搭子、马拉松搭子、七个搭子群，选完之后看现实里的结果和数据。下一步先做这一页。</p>
-        <a class="btn primary" href="index.html">← 先回首页</a>
+      <div class="play-wrap">
+        <div class="play-intro"><b>怎么玩：</b>先点一个场景，再点你会选的选项。每个场景都有两个选项，选完后会看到公开报道里的真实走向、一个数字和一句提醒。可以反复换场景，也可以再看一遍。</div>
+
+        <h2 class="ref-heading" style="margin-top:0;">先选一个场景</h2>
+        <div class="scene-picker" id="scenePicker">
+          <button class="scene-btn active" type="button" data-scene="1">
+            <div class="num">场景 01 / 公益搭子</div>
+            <h3>一次志愿活动结束，你会？</h3>
+            <p>加个微信，还是做完这一次就够了？</p>
+          </button>
+          <button class="scene-btn" type="button" data-scene="2">
+            <div class="num">场景 02 / 马拉松搭子</div>
+            <h3>比赛结束，联系也结束？</h3>
+            <p>约一顿庆功饭，还是让关系停在这里？</p>
+          </button>
+          <button class="scene-btn" type="button" data-scene="3">
+            <div class="num">场景 03 / 七个搭子群</div>
+            <h3>群里有人说“心情不好”，你会？</h3>
+            <p>在群里安慰，还是私信问一句？</p>
+          </button>
+        </div>
+
+        <div class="play-stage" id="playStage">
+          <div class="scene-tag">场景 01 · 公益搭子</div>
+          <h2>一次志愿活动结束，你会？</h2>
+          <div class="story">
+            <p>陈好（2025级社会学）想参加公益活动，又怕一个人放不开，在社团群里发了“公益搭子招募”。大一新生林桐私信了她。</p>
+            <p>第一次去社区教老人用健康软件，两人配合得很顺，返程公交上聊了一路。</p>
+          </div>
+          <div class="question">下一次，你会？</div>
+          <div class="choice-stack">
+            <button class="choice-btn" type="button" data-scene="1" data-choice="A">A. 加个微信，下次还一起<span>把“一起做事”延续下去</span></button>
+            <button class="choice-btn" type="button" data-scene="1" data-choice="B">B. 做完这一次就够了<span>各自忙各自的</span></button>
+          </div>
+        </div>
+
+        <div class="play-result" id="playResult" hidden></div>
+
+        <h2 class="ref-heading">我们想说的三件事</h2>
+        <div class="play-principles">
+          <div class="play-principle"><b>01 / 共同经历</b><h3>一起扛过一点“麻烦”</h3><p>比起只加微信，一起完成一件具体的事，更容易让关系有“下一次”。</p></div>
+          <div class="play-principle"><b>02 / 任务之外的关心</b><h3>问一句“你还好吗”</h3><p>关系变厚，往往不是从安排下一场活动开始，而是从看见对方的情绪开始。</p></div>
+          <div class="play-principle"><b>03 / 双向边界</b><h3>靠近是双向的</h3><p>单方面用力容易变成压力。愿意开放，也允许对方说“不”。</p></div>
+        </div>
+
+        <div class="callout"><b>为什么这样设计：</b>这三个场景不是要证明“搭子不好”，而是把关系里的分岔点摆出来：继续、停下、还是多走一步。现实里，有人选 A，有人选 B，没有统一答案。重要的是，知道自己为什么这样选。</div>
+        <p class="source-line">人物与案例来自中国青年报 2026-01-10，文中部分人物为化名；统计数据来自中国青年报 2023-06-01（1335名受访青年）与中国青年报·中青校媒 2025-11-24（2634名高校大学生）。图片为校园生活示意。</p>
+        <div class="next-links">
+          <a href="stories.html">看完整故事 →</a>
+          <a href="data.html">看完整数据 →</a>
+          <a href="watch.html">看16秒视频 →</a>
+          <a href="sources.html">核对来源 →</a>
+        </div>
       </div>
     </div>
   </section>
+  <script>
+  (function () {
+    var scenes = {
+      1: {
+        tag: '场景 01 · 公益搭子',
+        title: '一次志愿活动结束，你会？',
+        story: [
+          '陈好（2025级社会学）想参加公益活动，又怕一个人放不开，在社团群里发了“公益搭子招募”。大一新生林桐私信了她。',
+          '第一次去社区教老人用健康软件，两人配合得很顺，返程公交上聊了一路。'
+        ],
+        question: '下一次，你会？',
+        choices: [
+          { key: 'A', text: '加个微信，下次还一起', sub: '把“一起做事”延续下去' },
+          { key: 'B', text: '做完这一次就够了', sub: '各自忙各自的' }
+        ],
+        real: 'A',
+        realText: '她们选了 A',
+        resultTitle: '从公益搭子，到“无话不谈”',
+        resultText: ['之后，她们每周一起做志愿服务。陈好遇到社团时间冲突，林桐还陪她一起协调。现在，她们会一起图书馆复习、周末吃饭、互相倾诉。'],
+        quote: '“从最初的‘互相照应’到如今的‘无话不谈’。”',
+        stat: { num: '45.8%', text: '受访青年认为，搭子社交可能转化为亲密关系', source: '中国青年报社社会调查中心，1335名受访者，2023年6月' },
+        note: '不是所有搭子都能成为朋友，也不必一开始就给关系设限。先多相处一次，看看彼此是不是同频。'
+      },
+      2: {
+        tag: '场景 02 · 马拉松搭子',
+        title: '比赛结束，联系也结束？',
+        story: [
+          '历史系大二学生刘雨在校园网发帖，找马拉松训练搭子。两人每晚7点半一起跑步，从沉默相伴到分享拉伸教程、增肌食谱。',
+          '比赛结束后，他们没有再联系。刘雨不觉得遗憾。'
+        ],
+        question: '如果是你，会？',
+        choices: [
+          { key: 'A', text: '约一顿庆功饭', sub: '看看还能不能做朋友' },
+          { key: 'B', text: '比赛结束，联系也结束', sub: '这段关系就到这里' }
+        ],
+        real: 'B',
+        realText: '刘雨选了 B',
+        resultTitle: '停在边界，也可以',
+        resultText: ['“有边界感”的相处，是刘雨喜欢的方式。那段关系本来就只需要陪他跑完一场马拉松。'],
+        quote: '有边界感，也可以是一种舒服的关系。',
+        stat: { num: '53.7%', text: '受访青年认为，搭子社交是一种高效的人际交往乃至学习生活方式', source: '中国青年报社社会调查中心，1335名受访者，2023年6月' },
+        note: '不是每段搭子都要升级成朋友。轻，也有轻的价值；重要的是，别把“轻”当成唯一答案。'
+      },
+      3: {
+        tag: '场景 03 · 七个搭子群',
+        title: '群里有人说“心情不好”，你会？',
+        story: [
+          '陈芳（化名）的微信里有7个搭子群：饭搭子、学习搭子、健身搭子、看电影搭子、取快递搭子、论文搭子、逛公园搭子。',
+          '有一天她因为家里的事心情低落，在群里说“心情不好”。'
+        ],
+        question: '你会？',
+        choices: [
+          { key: 'A', text: '在群里安慰：“吃顿好的，没什么大不了”', sub: '用一顿饭、一次运动接住情绪' },
+          { key: 'B', text: '私信问一句：“到底怎么了？”', sub: '把关心落到具体的人身上' }
+        ],
+        real: 'A',
+        realText: '群里只有 A 式安慰',
+        resultTitle: '搭子成群，我却依然孤独',
+        resultText: ['陈芳收到的只是“吃顿好的”“去跑5公里”式的安慰。没有人私信问她到底发生了什么。'],
+        quote: '“搭子社交像一场‘精准交易’：你陪我吃饭，我陪你学习，我们互相提供便利，却不交换真心。”',
+        stat: { num: '29.38%', text: '受访大学生感到孤独，缺乏真正的知心朋友', source: '中国青年报·中青校媒，2634名高校大学生，2025年11月' },
+        note: '如果是你，会做那个私信的人吗？'
+      }
+    };
+    var current = 1;
+    var stage = document.getElementById('playStage');
+    var result = document.getElementById('playResult');
+    var picker = document.getElementById('scenePicker');
+    function renderScene(n) {
+      current = n;
+      var s = scenes[n];
+      picker.querySelectorAll('.scene-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-scene') === String(n));
+      });
+      var html = '<div class="scene-tag">' + s.tag + '</div><h2>' + s.title + '</h2><div class="story">';
+      s.story.forEach(function (p) { html += '<p>' + p + '</p>'; });
+      html += '</div><div class="question">' + s.question + '</div><div class="choice-stack">';
+      s.choices.forEach(function (c) {
+        html += '<button class="choice-btn" type="button" data-scene="' + n + '" data-choice="' + c.key + '">' + c.key + '. ' + c.text + '<span>' + c.sub + '</span></button>';
+      });
+      html += '</div>';
+      stage.innerHTML = html;
+      stage.hidden = false;
+      result.hidden = true;
+      stage.querySelectorAll('.choice-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { showResult(n, btn.getAttribute('data-choice')); });
+      });
+    }
+    function showResult(n, choice) {
+      var s = scenes[n];
+      var html = '<div class="result-label">你选了 ' + choice + ' · 现实里，' + s.realText + '</div>';
+      html += '<h2>' + s.resultTitle + '</h2>';
+      s.resultText.forEach(function (p) { html += '<p>' + p + '</p>'; });
+      html += '<div class="result-quote">' + s.quote + '</div>';
+      html += '<div class="stat-card"><b>' + s.stat.num + '</b><span>' + s.stat.text + '<small>' + s.stat.source + '</small></span></div>';
+      html += '<div class="result-note">' + s.note + '</div>';
+      html += '<div class="result-actions"><button class="btn light" type="button" id="retryBtn">再选一次</button><button class="btn outline-light" type="button" id="pickBtn">换一个场景</button></div>';
+      result.innerHTML = html;
+      stage.hidden = true;
+      result.hidden = false;
+      result.querySelector('#retryBtn').addEventListener('click', function () {
+        result.hidden = true;
+        renderScene(n);
+        stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      result.querySelector('#pickBtn').addEventListener('click', function () {
+        result.hidden = true;
+        renderScene(n);
+        picker.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    picker.querySelectorAll('.scene-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        renderScene(Number(btn.getAttribute('data-scene')));
+        stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    renderScene(1);
+  })();
+  </script>
 </main>
 <footer class="site-footer">
   <div class="footer-top">
@@ -49,13 +221,15 @@
       <a href="data.html">现象与数据</a>
       <a href="stories.html">案例故事</a>
       <a href="interact.html">互动体验</a>
+      <a href="watch.html">影像</a>
+      <a href="sources.html">来源与方法</a>
       <a href="about.html">关于</a>
       <a href="https://github.com/Aspattre/dazi-h5" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
   <div class="footer-bottom">
     <span>上海杉达学院《媒介融合报道》期末作品 · 张涵策 F24093130 · 钟毕骏 F24093131</span>
-    <span>图片为校园生活示意，来源：Pexels；视频为作者制作的数据动画。详见“关于”。</span>
+    <span>图片为校园生活示意，来源：Pexels；视频为作者制作的数据动画。详见“来源与方法”。</span>
   </div>
 </footer>
 </body>
