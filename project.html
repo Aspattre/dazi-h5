@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搭子，然后呢？｜项目主页</title>
+<style>
+  :root{
+    --ink:#14213D; --navy:#13294B; --coral:#E4572E; --gold:#D9A441;
+    --sage:#6A8D73; --paper:#FBF7EF; --soft:#F1E9DA; --line:#DDD3C2; --muted:#6B7280;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0b1730;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+    color:var(--ink);min-height:100vh;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:34px 20px 46px;}
+  .hero{background:var(--navy);color:#F7F1E6;border-radius:24px;padding:38px 36px 34px;position:relative;overflow:hidden;}
+  .brand{font-size:12px;letter-spacing:1.5px;color:rgba(255,255,255,.6);}
+  .kicker{font-size:12px;letter-spacing:3px;color:#F2B880;font-weight:800;margin-top:26px;}
+  h1{font-size:64px;line-height:1.1;letter-spacing:-2px;margin:10px 0 8px;color:#F7F1E6;font-weight:900;}
+  .sub{font-size:22px;font-weight:800;color:#F2B880;line-height:1.4;}
+  .intro{font-size:15px;line-height:1.8;color:rgba(255,255,255,.78);margin:18px 0 0;max-width:640px;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;}
+  .card{display:block;text-decoration:none;background:var(--paper);border-radius:20px;padding:22px 22px 20px;border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease;}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,33,61,.18);}
+  .card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--coral);background:#FFF2EA;border-radius:99px;padding:4px 10px;}
+  .card h2{font-size:25px;line-height:1.35;color:var(--navy);margin:12px 0 6px;}
+  .card p{font-size:13.5px;line-height:1.7;color:var(--muted);margin:0;}
+  .card .btn{display:inline-block;margin-top:16px;background:var(--coral);color:#fff;font-size:14px;font-weight:800;border-radius:12px;padding:11px 16px;}
+  .card:nth-child(2) .btn{background:var(--navy);}
+  .note{background:var(--soft);border-radius:14px;padding:14px 18px;font-size:12.5px;line-height:1.7;color:var(--ink);margin-top:18px;}
+  .links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:12px;color:var(--muted);margin-top:16px;}
+  .links a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line);word-break:break-all;}
+  .footer{font-size:12px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:14px;}
+  @media(max-width:700px){
+    .wrap{padding:16px 12px 30px;}
+    .hero{padding:26px 22px 24px;border-radius:18px;}
+    h1{font-size:46px;}
+    .cards{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="brand">上海杉达学院 · 媒介融合报道</div>
+    <div class="kicker">校园社交新形态 · 项目主页</div>
+    <h1>搭子，<br>然后呢？</h1>
+    <div class="sub">大学生“轻社交”里的距离与需求</div>
+    <p class="intro">我们把大学生“搭子社交”做成了一份图文专题、一组长图海报和一个H5交互专题，并用匿名问卷与访谈补充真实数据。你可以从这里进入H5，也可以直接帮我们填一份匿名问卷。</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="./">
+      <span class="tag">H5交互专题</span>
+      <h2>如果是你，会怎么选？</h2>
+      <p>三个真实场景，三次选择。先选一个场景，再看现实里发生了什么，最后回到自己的判断。</p>
+      <span class="btn">进入H5 →</span>
+    </a>
+    <a class="card" href="https://reply-gqm50b2ret.brewpage.app/" target="_blank" rel="noopener">
+      <span class="tag">匿名问卷</span>
+      <h2>帮我们填一份问卷</h2>
+      <p>约1分钟，6道题；匿名，不收集姓名、学号和联系方式，数据只用于课程作业。</p>
+      <span class="btn">填写问卷 →</span>
+    </a>
+  </div>
+
+  <div class="note">本页为作品入口页；作品包含三种媒介：图文专题、长图海报组图、H5交互专题。问卷是调研工具，不计入媒介种类。</div>
+
+  <div class="links">
+    <span>备用H5：<a href="https://crave-p0p5a6iqzg.brewpage.app/">crave-p0p5a6iqzg.brewpage.app</a></span>
+    <span>GitHub仓库：<a href="https://github.com/Aspattre/dazi-h5">Aspattre/dazi-h5</a></span>
+  </div>
+
+  <div class="footer">张涵策 F24093130 · 钟毕骏 F24093131　|　上海杉达学院《媒介融合报道》期末作品</div>
+</div>
+</body>
+</html>
